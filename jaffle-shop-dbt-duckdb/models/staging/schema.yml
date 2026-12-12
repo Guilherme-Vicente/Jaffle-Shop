@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Clientes limpos a partir da seed raw_customers.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: Pedidos limpos a partir da seed raw_orders.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'shipped', 'return_pending']
+
+  - name: stg_payments
+    description: Pagamentos limpos a partir da seed raw_payments. amount vem em centavos na origem.
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['success', 'fail']

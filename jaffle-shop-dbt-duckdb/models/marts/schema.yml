@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Fato de pedidos com o valor total pago por pedido (só pagamentos com status success).
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: amount
+        tests:
+          - not_null
+
+  - name: dim_customers
+    description: Dimensão de clientes com primeira/última compra, número de pedidos e lifetime value.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: number_of_orders
+        tests:
+          - not_null
+      - name: lifetime_value
+        tests:
+          - not_null

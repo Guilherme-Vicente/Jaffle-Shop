@@ -1,0 +1,9 @@
+# Copie este arquivo para ~/.dbt/profiles.yml
+# ou exporte DBT_PROFILES_DIR=. para usar o profiles.yml local (veja o README).
+jaffle_shop:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: jaffle_shop.duckdb
+      threads: 4
